@@ -62,7 +62,8 @@
               "pa/channels",
               "pa/tech-provider-approval",
               "pa/messenger-permissions",
-              "pa/instagram-permissions"
+              "pa/instagram-permissions",
+              "pa/meta-configuration-ids"
             ],
             "icon": "settings"
           },

@@ -1,0 +1,310 @@
+---
+title: "Meta Configuration IDs"
+description: "Create the five Facebook Login configurations your panel needs, with the right products, assets and permissions."
+icon: "key-round"
+---
+
+When a tenant clicks **Connect** for WhatsApp, Messenger, Instagram or Meta Ads, Meta opens a login popup. A **configuration** decides what that popup asks for: which accounts the tenant picks and which permissions they give you.
+
+You create each configuration once in your Meta app. Meta gives it a number, the **Configuration ID**. You paste that number into your panel.
+
+This page tells you, for every configuration:
+
+- which Meta app it belongs to
+- what to choose on each screen in Meta
+- where to paste the ID in your panel
+- what goes wrong when something is missing, and how to fix it
+
+## The five configuration IDs
+
+| # | Configuration | Paste it in your panel at | Needed for |
+| - | ------------- | ------------------------- | ---------- |
+| 1 | **WhatsApp, no catalog** | **Settings → Channels → WhatsApp** → **Embedded Signup Config ID (no catalog)** | The WhatsApp **Connect** popup. Without it, tenants cannot use the popup at all. |
+| 2 | **WhatsApp, with catalog** | **Settings → Channels → WhatsApp** → **Embedded Signup Config ID (with catalog)** | Tenants whose plan has **WhatsApp Catalog & Orders** or any **Meta Ads** feature. Their catalog and ad accounts connect in the same popup. |
+| 3 | **Messenger** | **Settings → Channels → Messenger** → **Embedded Signup Config ID** | Connecting a Facebook Page with **Messenger One-Click Connect**. |
+| 4 | **Instagram** | **Settings → Channels → Instagram** → **Facebook Login for Business Config ID** | Connecting Instagram **through a Facebook Page**. Optional (see below). |
+| 5 | **Meta Ads** | **Settings → Channels → Meta Ads** → **Configuration ID** | The **Connect with Facebook** button in the tenant's **Ads → Ad accounts** and **Commerce → Catalogs**. |
+
+<Note>
+  **Instagram Login** (Instagram accounts with no Facebook Page) does not use a configuration ID. It uses the **Instagram App ID** and **Instagram App Secret** instead. See [Instagram Permissions](/pa/instagram-permissions).
+</Note>
+
+## Which WhatsApp configuration a tenant gets
+
+You do not choose this per tenant. The platform picks it from the tenant's plan, every time they click **Connect**.
+
+| The tenant's plan has... | And you filled in... | The popup uses |
+| ------------------------ | -------------------- | -------------- |
+| Neither **WhatsApp Catalog & Orders** nor any **Meta Ads** feature | Config 1 | **Config 1** |
+| **WhatsApp Catalog & Orders**, or **Ad Performance**, **Ad Audiences** or **Ads Manager** | Config 1 and config 2 | **Config 2** |
+| **WhatsApp Catalog & Orders** or a Meta Ads feature | Only config 1 | **Config 1**. WhatsApp connects, but the catalog and ad accounts do **not** connect on their own. |
+| Anything | Nothing in config 1 | No popup. Tenants can only use manual connect, if their plan allows it. |
+
+<Warning>
+  Always fill in **config 1**. Config 2 is only used when config 1 is filled in too.
+</Warning>
+
+## Before you start
+
+<Steps>
+  <Step title="Add the products to your Meta app">
+    A permission only shows up in a configuration when its product is already in your app. Open your app at [developers.facebook.com/apps](https://developers.facebook.com/apps) and click **Add product** (or **Use cases → Add use case**).
+
+    | You use this app for | Add these products |
+    | -------------------- | ------------------ |
+    | WhatsApp (configs 1 and 2) | **WhatsApp**, **Facebook Login for Business**, **Marketing API**, **Webhooks** |
+    | Messenger and Meta Ads (configs 3 and 5) | **Messenger**, **Facebook Login for Business**, **Marketing API**, **Webhooks** |
+    | Instagram (config 4) | **Instagram**, **Messenger**, **Facebook Login for Business**, **Webhooks** |
+
+    You can use one Meta app for everything. Then add all of these products to that one app.
+  </Step>
+  <Step title="Save the App ID and App Secret first">
+    In your panel, enter the **App ID** and **App Secret** on each channel page and click **Save Changes**. The pages then show the web addresses you must copy into Meta (see each configuration below).
+  </Step>
+</Steps>
+
+## How to create a configuration
+
+You follow the same steps for all five. Only the choices on each screen change.
+
+<Steps>
+  <Step title="Open Configurations">
+    In your Meta app, open **Facebook Login for Business → Configurations** in the left menu. Click **Create configuration**.
+  </Step>
+  <Step title="Go through the screens">
+    Meta shows these screens one after another: **Name**, **Login variation**, **Products** (only for WhatsApp), **Access token**, **Assets** and **Permissions**. Pick what the table for that configuration says.
+  </Step>
+  <Step title="Create it and copy the ID">
+    Click **Create**. Meta shows the new configuration in the list with its **Configuration ID**. Copy that number.
+  </Step>
+  <Step title="Paste it in your panel">
+    Paste it in the field named in the table, then click **Save Changes**.
+  </Step>
+</Steps>
+
+<Warning>
+  Meta does **not** let you change the **Products** screen later. If you pick the wrong products, create a new configuration and paste its new ID.
+</Warning>
+
+## Config 1: WhatsApp, no catalog
+
+Tenants on plans without catalog or ads see this popup. Keep it small, so the popup is short.
+
+| Screen | What to choose |
+| ------ | -------------- |
+| **App** | Your WhatsApp app |
+| **Name** | Anything you like, for example `WhatsApp signup` |
+| **Login variation** | **WhatsApp Embedded Signup** |
+| **Products** | ☑ **WhatsApp Cloud API** and ☑ **Marketing Messages API for WhatsApp**. Leave every ads option and **Conversions API** unticked. |
+| **Access token** | **System-user access token**, expiry **Never** |
+| **Assets** | ☑ **WhatsApp accounts** only |
+| **Permissions** | `whatsapp_business_management`, `whatsapp_business_messaging`, `business_management` |
+| **Paste the ID in** | **Settings → Channels → WhatsApp** → **Embedded Signup Config ID (no catalog)** |
+
+<Frame caption="The Products screen for config 1: only WhatsApp Cloud API and Marketing Messages API for WhatsApp are ticked, and every ads option and Conversions API are left unticked">
+  <img src="/images/pa/meta-config-whatsapp-products-no-catalog.png" alt="The Products screen for config 1: only WhatsApp Cloud API and Marketing Messages API for WhatsApp are ticked, and every ads option and Conversions API are left unticked" />
+</Frame>
+
+## Config 2: WhatsApp, with catalog
+
+Tenants with **WhatsApp Catalog & Orders** or a Meta Ads feature see this popup. In one go, they connect WhatsApp and give you access to their catalog, ad account and Facebook Page.
+
+| Screen | What to choose |
+| ------ | -------------- |
+| **App** | Your WhatsApp app |
+| **Name** | For example `WhatsApp signup with catalog and ads` |
+| **Login variation** | **WhatsApp Embedded Signup** |
+| **Products** | ☑ **WhatsApp Cloud API**, ☑ **Marketing Messages API for WhatsApp**, ☑ **Click to WhatsApp Ads (CTWA)**, ☑ **Conversions API for Business Messaging** with only ☑ **WhatsApp** under it. Leave **Click to Direct Ads (CTD)** and **Click to Messenger Ads (CTM)** unticked. |
+| **Access token** | **System-user access token**, expiry **Never** |
+| **Assets** | ☑ **WhatsApp accounts**, ☑ **Catalogs**, ☑ **Ad accounts**, ☑ **Pages**. Leave **Instagram accounts** unticked. |
+| **Permissions** | `whatsapp_business_management`, `whatsapp_business_messaging`, `business_management`, `catalog_management`, `ads_read`, `ads_management`, `pages_show_list`, `pages_read_engagement`, `pages_manage_ads`, `pages_manage_metadata`, `whatsapp_business_manage_events` |
+| **Paste the ID in** | **Settings → Channels → WhatsApp** → **Embedded Signup Config ID (with catalog)** |
+
+<Note>
+  **Why not tick Instagram, CTD or CTM here?** Each one you tick adds a required step to the popup. If you tick **Instagram** under Conversions API or **Click to Direct Ads**, tenants must also pick an Instagram account before they can continue, even if they only want WhatsApp. Instagram and Messenger ads already work through config 5, and their Conversions API works through configs 3 and 4.
+</Note>
+
+<Warning>
+  Click to WhatsApp ads always run from a Facebook Page, so this popup asks the tenant for a **Page**. A tenant with no Facebook Page cannot finish it. They must create a Page first. See [When things go wrong](#when-things-go-wrong).
+</Warning>
+
+### Two addresses to copy into Meta
+
+The WhatsApp page in your panel has a **Facebook Login for Business** box with two values. Copy both into your Meta app under **Facebook Login for Business → Settings**:
+
+| In your panel | Paste it in Meta at |
+| ------------- | ------------------- |
+| **Allowed Domain for the JavaScript SDK** | **Allowed Domains for the JavaScript SDK** |
+| **Valid OAuth Redirect URI** | **Valid OAuth Redirect URIs** |
+
+Both configs 1 and 2 use these, so you only add them once.
+
+## Config 3: Messenger
+
+| Screen | What to choose |
+| ------ | -------------- |
+| **App** | Your Messenger app (it can be the same app as WhatsApp) |
+| **Name** | For example `Messenger connect` |
+| **Login variation** | **General** |
+| **Products** | Meta only offers **Conversions API with Meta** here. Leave it **unticked**. It is for website events, which the platform does not use. |
+| **Access token** | **User access token** |
+| **Assets** | ☑ **Pages** |
+| **Permissions** | `pages_show_list`, `pages_messaging`, `pages_manage_metadata`, `pages_read_engagement`, `pages_read_user_content`, `pages_manage_engagement`, `business_management`, and `page_events` if tenants use the **Meta Conversions API** |
+| **Paste the ID in** | **Settings → Channels → Messenger** → **Embedded Signup Config ID**. Turn on **Embedded Signup**. |
+
+<Frame caption="The Products screen of a General configuration. It only offers Conversions API with Meta, which you leave unticked for configs 3, 4 and 5">
+  <img src="/images/pa/meta-config-general-products.png" alt="The Products screen of a General configuration. It only offers Conversions API with Meta, which you leave unticked for configs 3, 4 and 5" />
+</Frame>
+
+<Note>
+  `pages_read_user_content` and `pages_manage_engagement` let tenants answer comments on their Page posts automatically (Reply Bots). When a configuration ID is set, Meta asks only for what the configuration lists, so they must be in it. For the full Messenger approval steps, see [Messenger Permissions](/pa/messenger-permissions).
+</Note>
+
+## Config 4: Instagram (through a Facebook Page)
+
+| Screen | What to choose |
+| ------ | -------------- |
+| **App** | Your Instagram app (it can be the same app as the others) |
+| **Name** | For example `Instagram connect` |
+| **Login variation** | **General** |
+| **Products** | Leave **Conversions API with Meta** **unticked** |
+| **Access token** | **User access token** |
+| **Assets** | ☑ **Pages** and ☑ **Instagram accounts** |
+| **Permissions** | `instagram_basic`, `instagram_manage_messages`, `instagram_manage_comments`, `instagram_manage_events`, `pages_show_list`, `pages_manage_metadata`, `pages_messaging`, `pages_read_engagement`, `business_management` |
+| **Paste the ID in** | **Settings → Channels → Instagram** → **Facebook Login for Business Config ID**. Turn on **Connect via Facebook Page**. |
+
+This configuration is **optional**. If you leave the field empty, the popup asks for the same permission list on its own. A configuration is the better choice: Meta shows tenants a cleaner screen.
+
+Copy the **OAuth Redirect URI** from the **Connect via Facebook Page** box into your Meta app under **Facebook Login for Business → Settings → Valid OAuth Redirect URIs**. For the full Instagram setup, see [Instagram Permissions](/pa/instagram-permissions).
+
+## Config 5: Meta Ads
+
+Tenants use this from **Ads → Ad accounts** and **Commerce → Catalogs** when they click **Connect with Facebook**. It connects ad accounts that are not reached through WhatsApp, and it is the only way the platform can **create** a catalog for a business (see [When things go wrong](#when-things-go-wrong)).
+
+| Screen | What to choose |
+| ------ | -------------- |
+| **App** | Your Messenger app. Or a separate ads app, if you enter its **App ID** and **App Secret** on the Meta Ads page. |
+| **Name** | For example `Meta Ads connect` |
+| **Login variation** | **General** |
+| **Products** | Leave **Conversions API with Meta** **unticked** |
+| **Access token** | **User access token**. Do not choose a system-user token here. Only a person's login can create a catalog in their business. |
+| **Assets** | ☑ **Ad accounts**, ☑ **Pages**, ☑ **Catalogs**, ☑ **Instagram accounts**, ☑ **WhatsApp accounts** |
+| **Permissions** | `ads_read`, `ads_management`, `business_management`, `pages_show_list`, `pages_read_engagement`, `pages_manage_ads`, `pages_manage_metadata`, `instagram_basic`, `catalog_management`, `whatsapp_business_management` |
+| **Paste the ID in** | **Settings → Channels → Meta Ads** → **Configuration ID** |
+
+The Meta Ads page also shows two values. Copy them into the app you used:
+
+| In your panel | Paste it in Meta at |
+| ------------- | ------------------- |
+| **Valid OAuth Redirect URI** | **Facebook Login for Business → Settings → Valid OAuth Redirect URIs** |
+| **App domain** | **App settings → Basic → App domains** |
+
+## All permissions in one table
+
+| Configuration | Permissions |
+| ------------- | ----------- |
+| **1. WhatsApp, no catalog** | `whatsapp_business_management`, `whatsapp_business_messaging`, `business_management` |
+| **2. WhatsApp, with catalog** | `whatsapp_business_management`, `whatsapp_business_messaging`, `business_management`, `catalog_management`, `ads_read`, `ads_management`, `pages_show_list`, `pages_read_engagement`, `pages_manage_ads`, `pages_manage_metadata`, `whatsapp_business_manage_events` |
+| **3. Messenger** | `pages_show_list`, `pages_messaging`, `pages_manage_metadata`, `pages_read_engagement`, `pages_read_user_content`, `pages_manage_engagement`, `business_management`, `page_events` |
+| **4. Instagram** | `instagram_basic`, `instagram_manage_messages`, `instagram_manage_comments`, `instagram_manage_events`, `pages_show_list`, `pages_manage_metadata`, `pages_messaging`, `pages_read_engagement`, `business_management` |
+| **5. Meta Ads** | `ads_read`, `ads_management`, `business_management`, `pages_show_list`, `pages_read_engagement`, `pages_manage_ads`, `pages_manage_metadata`, `instagram_basic`, `catalog_management`, `whatsapp_business_management` |
+
+## Get Meta's approval
+
+A configuration only decides what the popup asks for. Meta still has to allow your app to ask.
+
+| What | Where | Why |
+| ---- | ----- | --- |
+| **Advanced Access** for every permission above | **App Review → Permissions and features** | Without it, only people with a role on your app can connect. Your tenants cannot. |
+| **Tech Provider** approval | See [Tech Provider Approval](/pa/tech-provider-approval) | Needed before tenants outside your team can use the WhatsApp popup. |
+| App in **Live** mode | The switch at the top of your app | Meta sends messages to the platform only while the app is Live. |
+
+## When things go wrong
+
+<AccordionGroup>
+  <Accordion title="The WhatsApp popup asks for a Page, Instagram account, ad account or catalog, and Next stays grey" icon="lock">
+    The popup asks for one item for every asset type and ads product in the configuration, and Meta does not let the tenant skip them.
+
+    <Frame caption="The WhatsApp popup asking for a Catalog, Page, Instagram Account and Ad Account, with Next greyed out until all are picked">
+      <img src="/images/pa/meta-popup-asks-page-instagram.png" alt="The WhatsApp popup asking for a Catalog, Page, Instagram Account and Ad Account, with Next greyed out until all are picked" />
+    </Frame>
+
+    - Check config 2: under **Assets**, untick **Instagram accounts** and save.
+    - If it still asks for Instagram, **Click to Direct Ads** or **Instagram** under Conversions API is ticked on the **Products** screen. You cannot change that screen, so create a new configuration as described in [Config 2](#config-2-whatsapp-with-catalog) and paste the new ID.
+  </Accordion>
+
+  <Accordion title="The tenant has no Facebook Page" icon="file-x">
+    Config 2 needs a Page, because Click to WhatsApp ads run from a Page. The tenant has two choices:
+
+    - Create a Facebook Page in their business, then connect again.
+    - Connect WhatsApp without catalog and ads. This happens on its own if their plan has neither **WhatsApp Catalog & Orders** nor a Meta Ads feature.
+  </Accordion>
+
+  <Accordion title="Commerce → Catalogs says “Needs a business admin” and no catalog is created" icon="store">
+    Meta lets only an **admin of the business** create a catalog. The key from the WhatsApp popup belongs to a system user that is not an admin, so Meta refuses with error 10.
+
+    The tenant can fix it in one of these ways:
+
+    - Click **Connect with Facebook** (config 5) while logged in as an admin of that business. The catalog is then created and connected.
+    - Create a catalog of type **E-commerce** in Meta Commerce Manager, then click **Connect catalog** in the platform.
+
+    If the business already has exactly **one** product catalog, the platform connects it without any of this. If it has two or more, the tenant picks one.
+  </Accordion>
+
+  <Accordion title="The tenant connected WhatsApp manually and the catalog is still not created" icon="key">
+    A manual connect uses the tenant's own access token, not your configurations. For the platform to create a catalog, that token must come from a **system user with the Admin role** in the business that owns the WhatsApp account, with `catalog_management` and `business_management`. A system user from another business is refused, even when the WhatsApp account is shared with it.
+  </Accordion>
+
+  <Accordion title="Ads → Ad accounts shows “missing permissions” or no ad account through WhatsApp" icon="megaphone">
+    The WhatsApp key the tenant has does not include the ads permissions. Usually one of these happened:
+
+    - Config 2 was empty when the tenant connected, so they got config 1.
+    - Config 2 is missing `ads_read` or `ads_management`.
+    - The tenant connected before you added the ads permissions.
+
+    Fix config 2 if needed, then ask the tenant to connect WhatsApp again. Or they can click **Connect with Facebook** on the Ad accounts page.
+  </Accordion>
+
+  <Accordion title="Meta Conversions API says a permission is missing" icon="chart-line">
+    Each channel sends its own sales events and needs its own permission:
+
+    | Channel | Permission | In configuration |
+    | ------- | ---------- | ---------------- |
+    | WhatsApp | `whatsapp_business_manage_events` | 2 |
+    | Messenger | `page_events` | 3 |
+    | Instagram | `instagram_manage_events` | 4 |
+
+    Add the missing permission, then ask the tenant to connect that channel again.
+  </Accordion>
+
+  <Accordion title="I changed a configuration. Do tenants get the new permissions?" icon="refresh-cw">
+    Only after they connect again. A tenant keeps the permissions they gave on the day they connected. Ask tenants who need the new permission to disconnect and connect again.
+  </Accordion>
+
+  <Accordion title="Only my own team can connect, tenants get an error" icon="users">
+    Your app does not have **Advanced Access** to the permissions yet, or it is not **Live**. See [Get Meta's approval](#get-metas-approval).
+  </Accordion>
+
+  <Accordion title="WhatsApp Payments says “no payments permission”" icon="credit-card">
+    This is **not** a configuration problem, and no permission you add will fix it. Meta turns on WhatsApp Payments (India) for each WhatsApp account separately.
+
+    Check it in Meta: **WhatsApp Manager → Payment configurations → India**. If it says *"You currently can't access payment configurations"*, Meta has not turned it on for that account. Open a Meta support case with the case type **WaBiz: Business Payments API** and ask them to turn on Payments for that WhatsApp account and your app. Also fix any **Missing valid payment method** warning on that WhatsApp account first.
+  </Accordion>
+</AccordionGroup>
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Channels" icon="message-circle" href="/pa/channels">
+    Enter your app details and connect the webhooks.
+  </Card>
+  <Card title="Tech Provider Approval" icon="badge-check" href="/pa/tech-provider-approval">
+    Get Meta to approve your app for WhatsApp.
+  </Card>
+  <Card title="Messenger Permissions" icon="facebook" href="/pa/messenger-permissions">
+    Get the Page permissions approved.
+  </Card>
+  <Card title="Instagram Permissions" icon="instagram" href="/pa/instagram-permissions">
+    Get the Instagram permissions approved.
+  </Card>
+</CardGroup>

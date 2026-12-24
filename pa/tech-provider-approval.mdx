@@ -226,14 +226,14 @@ Finish the app configuration that Embedded Signup relies on.
 
 <Steps>
   <Step title="Create the Facebook Login configuration">
-    In **Facebook Login for Business → Configurations**, create a configuration with the **Embedded Signup** login variation and the `whatsapp_business_management` and `whatsapp_business_messaging` permissions.
+    In **Facebook Login for Business → Configurations**, create a configuration with the **WhatsApp Embedded Signup** login variation and the `whatsapp_business_management`, `whatsapp_business_messaging` and `business_management` permissions. Every screen is explained in [Config 1: WhatsApp, no catalog](/pa/meta-configuration-ids#config-1-whatsapp-no-catalog).
 
     <Warning>
-      Do **not** include `catalog_management` here. Catalog access uses a second configuration. See the last step.
+      Do **not** include `catalog_management` or any ads permission here. Catalog and ads access use a second configuration. See the last step.
     </Warning>
   </Step>
   <Step title="Allow your domain">
-    In **Facebook Login for Business → Settings**, add your platform domain to **Allowed Domains for the JavaScript SDK**. The tenant connection page is served from your domain.
+    In **Facebook Login for Business → Settings**, copy the two values from the **Facebook Login for Business** box on the WhatsApp page of your panel: **Allowed Domain for the JavaScript SDK** goes in **Allowed Domains for the JavaScript SDK**, and **Valid OAuth Redirect URI** goes in **Valid OAuth Redirect URIs**.
   </Step>
   <Step title="Enter your credentials">
     In [**Settings → Channels → WhatsApp**](/pa/channels#meta-app-credentials), enter the **App ID**, **App Secret**, and the **Embedded Signup Config ID (no catalog)**, then save.
@@ -241,15 +241,15 @@ Finish the app configuration that Embedded Signup relies on.
   <Step title="Connect the webhook">
     Click [**Connect Webhook**](/pa/channels#webhook-configuration) to register the webhook with Meta.
   </Step>
-  <Step title="Turn on Embedded Signup">
-    Enable **Embedded Signup (no catalog)** so tenants can start connecting.
+  <Step title="Tenants can connect">
+    There is no switch to turn on. As soon as the **App ID**, **App Secret** and **Embedded Signup Config ID (no catalog)** are saved, tenants whose plan includes **WhatsApp One-Click Connect** see the **Connect** popup.
   </Step>
-  <Step title="Optional: let tenants connect a catalog">
-    Do this only if you sell **WhatsApp Catalog & Orders**.
+  <Step title="Optional: let tenants connect their catalog and ad account">
+    Do this if you sell **WhatsApp Catalog & Orders** or any **Meta Ads** feature.
 
-    1. Create a second configuration like the first one, and also add `catalog_management`. Add `business_management` too if tenants should create new catalogs from the platform.
-    2. In App Review, ask Meta for **Advanced Access** to `catalog_management`.
-    3. In the platform, go to [**Settings → Channels → WhatsApp**](/pa/channels#meta-app-credentials). Paste the new ID in **Embedded Signup Config ID (with catalog)**, turn on **Embedded Signup with Catalog**, and save.
+    1. Create a second configuration as described in [Config 2: WhatsApp, with catalog](/pa/meta-configuration-ids#config-2-whatsapp-with-catalog). It adds `catalog_management` and the ads permissions.
+    2. In App Review, ask Meta for **Advanced Access** to each new permission.
+    3. In the platform, go to [**Settings → Channels → WhatsApp**](/pa/channels#meta-app-credentials), paste the new ID in **Embedded Signup Config ID (with catalog)**, and save. Tenants on those plans get this popup from then on.
   </Step>
 </Steps>
 

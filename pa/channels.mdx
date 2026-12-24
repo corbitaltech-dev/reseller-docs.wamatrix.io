@@ -12,12 +12,17 @@ Add your Meta or Shopify app credentials once to connect the platform with these
 
 Go to **Settings → System Settings** and click **Channels** at the top of the page.
 
-You can configure four channels:
+You can configure five pages:
 
 - **WhatsApp** — Lets tenants connect their WhatsApp Business Account.
 - **Messenger** — Lets tenants connect their Facebook Page.
 - **Instagram** — Lets tenants connect their Instagram professional account.
+- **Meta Ads** — Lets tenants connect their Meta ad account and create catalogs.
 - **Shopify** — Lets tenants connect their Shopify store.
+
+<Tip>
+  Every Meta page asks for a **Configuration ID**. What to choose in Meta for each one is on [Meta Configuration IDs](/pa/meta-configuration-ids).
+</Tip>
 
 <Info>
   You configure these settings **once**. Tenants only connect their own account, Page, or store.
@@ -48,20 +53,17 @@ Create your app in the [Meta Developers Console](https://developers.facebook.com
 | ----- | ---------- |
 | **App ID** | Your Meta app ID. |
 | **App Secret** | Your Meta app secret. It is hidden after saving. |
-| **Embedded Signup Config ID (no catalog)** | Configuration from **Meta App Dashboard → Facebook Login for Business** without `catalog_management`. |
-| **Embedded Signup Config ID (with catalog)** | A second configuration that also includes `catalog_management`. It lets tenants connect their product catalog. |
+| **Embedded Signup Config ID (no catalog)** | The configuration for the WhatsApp **Connect** popup. Required. See [Config 1](/pa/meta-configuration-ids#config-1-whatsapp-no-catalog). |
+| **Embedded Signup Config ID (with catalog)** | A second configuration that also asks for the catalog and ads permissions. See [Config 2](/pa/meta-configuration-ids#config-2-whatsapp-with-catalog). |
 | **API Version** | The Meta Graph API version used by the platform. This is read-only. |
 
-The following switches control how tenants connect:
-
-| Switch | What it does |
-| ------ | ------------ |
-| **Embedded Signup (no catalog)** | Lets tenants connect WhatsApp through Meta's onboarding process. |
-| **Embedded Signup with Catalog** | Lets tenants connect WhatsApp and their product catalog in one step. The switch stays greyed out until you enter the catalog Config ID. |
+There are no on/off switches. Tenants whose plan includes **WhatsApp One-Click Connect** can use the popup as soon as the **App ID**, **App Secret** and **Embedded Signup Config ID (no catalog)** are saved.
 
 <Note>
-  Tenants see the **Include catalog** option only when both switches are on. Their plan must also include **WhatsApp One-Click Connect** and **WhatsApp Catalog & Orders**.
+  The platform picks the configuration from the tenant's plan. Tenants with **WhatsApp Catalog & Orders** or any **Meta Ads** feature get the **with catalog** one, if you filled it in. Everyone else gets the **no catalog** one. See [Which WhatsApp configuration a tenant gets](/pa/meta-configuration-ids#which-whatsapp-configuration-a-tenant-gets).
 </Note>
+
+Below the credentials, the **Facebook Login for Business** box shows **Allowed Domain for the JavaScript SDK** and **Valid OAuth Redirect URI**. Copy both into your Meta app under **Facebook Login for Business → Settings**.
 
 ### Webhook Configuration
 
@@ -236,6 +238,18 @@ Instagram has no **Connect Webhook** button. The page shows two values. You copy
 
 To get a new token, click **Rotate** next to **Verify Token**. Then paste the new token in both places in your Meta app. Messages keep arriving while you do this.
 
+## Meta Ads
+
+Lets tenants connect their Meta ad account under **Ads → Ad accounts** with **Connect with Facebook**. It is also the login that can create a product catalog for a tenant's business.
+
+| Field | What it is |
+| ----- | ---------- |
+| **App ID** | Optional. Leave it empty to use your Messenger app. |
+| **App Secret** | Optional. Needed only with a separate ads app. |
+| **Configuration ID** | The ads login configuration. See [Config 5: Meta Ads](/pa/meta-configuration-ids#config-5-meta-ads). |
+| **Valid OAuth Redirect URI** | Copy it into your Meta app under **Facebook Login for Business → Settings → Valid OAuth Redirect URIs**. |
+| **App domain** | Copy it into your Meta app under **App settings → Basic → App domains**. |
+
 ## Shopify
 
 Create your Shopify app in the **Shopify Partner Dashboard**, then configure it here so tenants can connect their stores.
@@ -302,14 +316,17 @@ When enabled, tenants can optionally enter their own Shopify app credentials in 
     The Meta Graph API version is managed by the platform and is read-only.
   </Accordion>
 
-  <Accordion title="Do I have to set up all four channels?" icon="list-checks">
-    No. Set up only the channels you want to offer to your tenants.
+  <Accordion title="Do I have to set up every page?" icon="list-checks">
+    No. Set up only the channels you want to offer to your tenants. **Meta Ads** is needed only if you sell a Meta Ads feature or **WhatsApp Catalog & Orders**.
   </Accordion>
 </AccordionGroup>
 
 ## What's next
 
 <CardGroup cols={2}>
+  <Card title="Meta Configuration IDs" icon="key-round" href="/pa/meta-configuration-ids">
+    What to choose in Meta for every Configuration ID.
+  </Card>
   <Card title="Tech Provider Approval" icon="badge-check" href="/pa/tech-provider-approval">
     Get Meta to approve you as a tech provider.
   </Card>
